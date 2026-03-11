@@ -1,0 +1,16 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schema/server.json",
+  "schemaVersion": "2025-12-11",
+  "id": "io.github.markswendsen-code/starbucks",
+  "name": "Strider Starbucks MCP",
+  "description": "MCP server for Starbucks mobile ordering — search menu, customize drinks, find stores, manage rewards, and place mobile pickup orders",
+  "author": "Strider Labs <hello@striderlabs.ai>",
+  "homepage": "https://striderlabs.ai",
+  "transports": [
+    {
+      "type": "stdio",
+      "command": "node",
+      "args": ["dist/index.js"]
+    }
+  ]
+}

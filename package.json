@@ -1,0 +1,47 @@
+{
+  "name": "@striderlabs/mcp-starbucks",
+  "version": "0.1.0",
+  "description": "MCP server for Starbucks — let AI agents search the menu, customize drinks, find stores, and place mobile orders",
+  "main": "dist/index.js",
+  "bin": {
+    "striderlabs-mcp-starbucks": "dist/index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "mcp",
+    "starbucks",
+    "coffee",
+    "food-ordering",
+    "mobile-order",
+    "ai-agent",
+    "strider",
+    "model-context-protocol",
+    "browser-automation",
+    "playwright",
+    "starbucks-rewards"
+  ],
+  "author": "Strider Labs <hello@striderlabs.ai>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/markswendsen-code/mcp-starbucks"
+  },
+  "homepage": "https://striderlabs.ai",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "playwright": "^1.41.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.3.3"
+  },
+  "mcpName": "io.github.markswendsen-code/starbucks"
+}
