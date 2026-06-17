@@ -1,6 +1,6 @@
 {
   "name": "@striderlabs/mcp-starbucks",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Starbucks — let AI agents search the menu, customize drinks, find stores, and place mobile orders",
   "main": "dist/index.js",
   "bin": {

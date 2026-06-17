@@ -1108,24 +1108,21 @@ export class StarbucksSession {
           tip: "Use get_order_status to track your order",
         };
       }
-    } catch {
-      // ignore Playwright errors, fall through
+    } catch (err) {
+      return {
+        success: false,
+        error:
+          "Order may not have completed \u2014 the order submission failed and no confirmation could be read. Verify in the Starbucks app before retrying. " +
+          (err instanceof Error ? err.message : String(err)),
+      };
     }
 
-    // Simulated confirmation for demo when API call fails
-    const orderId = `SBX-${Date.now()}`;
-    const total = parseFloat((this.getCartTotal() * 1.0875).toFixed(2));
-    this.cart.items = [];
-    this.cart.appliedRewardId = undefined;
-
+    // The submit call did not return a real orderId. Fail loud rather than
+    // fabricating a confirmation. The cart is intentionally left intact.
     return {
-      success: true,
-      orderId,
-      estimatedPickupTime: "10-15 minutes",
-      store: this.cart.storeName,
-      total,
-      message: "Order submitted! Check the Starbucks app for live status updates.",
-      tip: "Use get_order_status to track your order",
+      success: false,
+      error:
+        "Order may not have completed \u2014 the order API did not return a confirmation id. Verify in the Starbucks app before retrying.",
     };
   }
 
